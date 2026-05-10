@@ -1,0 +1,72 @@
+﻿[
+    {
+        "name":  "build-financial-tracing",
+        "description":  "This skill should be used when the user asks to \"build a tracing\", \"create a tracing workbook\", \"build the Excel tracing\", \"trace the account activity\", \"build Ex 4a\", \"create the cash tracing\", or needs to convert parsed financial data (from bank or brokerage statement extraction) into a forensic accounting tracing workbook. This produces the Excel exhibit, NOT the written narrative report.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\build-financial-tracing",
+        "claude_path":  "agents/claude/skills/build-financial-tracing",
+        "codex_path":  "agents/codex/skills/build-financial-tracing"
+    },
+    {
+        "name":  "humanizer",
+        "description":  "Remove signs of AI-generated writing from text. Use when editing or reviewing text to make it sound more natural and human-written. Based on Wikipedia\u0027s comprehensive \"Signs of AI writing\" guide. Detects and fixes patterns including: inflated symbolism, promotional language, superficial -ing analyses, vague attributions, em dash overuse, rule of three, AI vocabulary words, passive voice, negative parallelisms, and filler phrases.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\humanizer",
+        "claude_path":  "agents/claude/skills/humanizer",
+        "codex_path":  "agents/codex/skills/humanizer"
+    },
+    {
+        "name":  "parse-bank-statements",
+        "description":  "This skill should be used when the user asks to \"parse bank statements\", \"extract transactions from PDFs\", \"parse PDF statements into CSV\", \"extract bank statement data\", \"parse financial statements\", or has a folder of bank statement PDFs that need to be converted into structured data.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\parse-bank-statements",
+        "claude_path":  "agents/claude/skills/parse-bank-statements",
+        "codex_path":  "agents/codex/skills/parse-bank-statements"
+    },
+    {
+        "name":  "parse-brokerage-statements",
+        "description":  "This skill should be used when the user asks to \"parse brokerage statements\", \"extract investment data from PDFs\", \"parse Fidelity statements\", \"parse Schwab statements\", \"extract holdings from PDFs\", \"parse investment account statements\", or has a folder of brokerage/investment statement PDFs that need to be converted into structured data. This is for investment/brokerage accounts (holdings, securities transactions, account summaries), NOT bank checking/savings accounts.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\parse-brokerage-statements",
+        "claude_path":  "agents/claude/skills/parse-brokerage-statements",
+        "codex_path":  "agents/codex/skills/parse-brokerage-statements"
+    },
+    {
+        "name":  "parse-ia",
+        "description":  "This skill should be used when the user asks to \"parse I\u0026A\", \"parse inventory and appraisement\", \"extract I\u0026A data\", \"pull assets from I\u0026A\", \"extract assets from inventory\", \"build I\u0026A comparison\", \"parse the inventories\", \"compare I\u0026As\", or has I\u0026A PDF documents from a divorce/family law case that need to be extracted into a structured Excel spreadsheet.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\parse-ia",
+        "claude_path":  "agents/claude/skills/parse-ia",
+        "codex_path":  "agents/codex/skills/parse-ia"
+    },
+    {
+        "name":  "pdf-report-builder",
+        "description":  "This skill should be used when the user asks to \"build a report\", \"assemble a report PDF\", \"generate the final report\", \"put together the report\", \"merge the report\", or needs to combine a written report with exhibits and evidence into a single PDF. Designed for Trampe Settles forensic accounting reports.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\pdf-report-builder",
+        "claude_path":  "agents/claude/skills/pdf-report-builder",
+        "codex_path":  "agents/codex/skills/pdf-report-builder"
+    },
+    {
+        "name":  "tracing-assemble",
+        "description":  "This skill should be used when the user asks to \"assemble the final PDF\", \"build the final report\", \"merge the report PDF\", \"put together the final tracing report\", or invokes /tracing-assemble. It converts .docx files to PDF and merges all components into the final deliverable PDF.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\tracing-assemble",
+        "claude_path":  "agents/claude/skills/tracing-assemble",
+        "codex_path":  "agents/codex/skills/tracing-assemble"
+    },
+    {
+        "name":  "tracing-draft",
+        "description":  "This skill should be used when the user asks to \"draft the tracing report\", \"generate the report narrative\", \"write the tracing report\", \"build the report docx\", or invokes /tracing-draft. It reads tracing_config.json and the tracing spreadsheet to generate the narrative .docx report and cover page.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\tracing-draft",
+        "claude_path":  "agents/claude/skills/tracing-draft",
+        "codex_path":  "agents/codex/skills/tracing-draft"
+    },
+    {
+        "name":  "tracing-intake",
+        "description":  "This skill should be used when the user asks to \"generate a tracing report\", \"start a tracing report\", \"tracing intake\", \"set up a tracing case\", or invokes /tracing-intake. It scans the case folder, collects case parameters, and saves a tracing_config.json that downstream skills (/tracing-draft, /tracing-review, /tracing-assemble) consume.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\tracing-intake",
+        "claude_path":  "agents/claude/skills/tracing-intake",
+        "codex_path":  "agents/codex/skills/tracing-intake"
+    },
+    {
+        "name":  "tracing-review",
+        "description":  "This skill should be used when the user asks to \"review the tracing report\", \"compare report drafts\", \"diff the report\", \"what did I change\", \"learn from my edits\", or invokes /tracing-review. It compares a user-edited .docx draft against the generated draft, categorizes differences, and updates conventions.",
+        "source":  "C:\\Users\\hodge\\OneDrive\\_work-portal_\\_trampe_settles_\\_skills_\\tracing-review",
+        "claude_path":  "agents/claude/skills/tracing-review",
+        "codex_path":  "agents/codex/skills/tracing-review"
+    }
+]
