@@ -98,6 +98,19 @@ For Format A "bare" entries (`"CALL 10/20/23 7"` — no ticker), resolve ticker 
 
 Post-reverse-split option symbols (UNG1, NUGT1, USO1) have a trailing "1" — strip it.
 
+
+### Format B Cash Amount Gotchas (Morgan Stanley)
+- **Bates/footer contamination can masquerade as dollar amounts.** Production footer strings such as `2026.02.10...`, `161DDDSM`, Bates ranges, and `TN27` can appear immediately after a legitimate activity line. Filter these lines before joining continuation text, or the parser may extract `2026.02` as the transaction amount.
+- **Use the Credits/(Debits) column value, not the last dollar-looking token.** Format B activity descriptions can continue onto the next line with offsetting platform-credit detail. A generic "last amount wins" regex will misstate cash.
+- **Net platform fee rows require special handling.** Examples:
+  - `NET PLATFORM FEE PLATFORM FEE ($20.94) (0.54) / PLATFORM CREDIT $20.40` has cash impact `-0.54`, not `$20.40`.
+  - `NET PLATFORM CREDIT PLATFORM FEE ($25.37) 0.32 / PLATFORM CREDIT $25.69` has cash impact `+0.32`, not `$25.69`.
+  - `NET PLATFORM FEE PLATFORM FEE ($30.96) 0.00 / PLATFORM CREDIT $30.96` has cash impact `0.00`, not `$30.96`.
+- **After parsing, run an independent cash rollforward in code.** Do not rely only on Excel formulas because `openpyxl` does not calculate them. Validate prior ending cash + parsed transaction total = current ending cash for every statement period.
+
+### Format B Holdings Audit Gotcha (Morgan Stanley)
+- **Security-level holdings extraction must tie to statement ending value before use.** The x7870 audit showed no obvious Bates/footer artifacts in holdings rows, but the security-level holdings snapshot materially undercounted statement value across all months. Add a `Holdings Control Audit` sheet comparing statement ending value to parsed holdings ending value and treat any non-tie as incomplete extraction, not as clean position proof.
+- **Statement/account summary totals are the control evidence.** If line-level positions are incomplete, preserve statement-level total controls separately and do not let downstream tracing infer that the partial holdings rows represent the full account.
 ### E*Trade Quirks
 - **Account migration (Sep -> Oct 2023)**: Account number changes from `6399-2994` to `572-602219-209`. Expected gap in statement continuity.
 - **CID encoding**: Format A uses `(cid:XX)` for special characters -- must decode before parsing.
@@ -105,3 +118,4 @@ Post-reverse-split option symbols (UNG1, NUGT1, USO1) have a trailing "1" — st
 - **"Other Activity" contains corporate actions**: Reverse splits, expirations, assignments. These affect share counts but may not have cash impact.
 - **Format A amounts are always positive**: Buy amount = cost (positive), Sell amount = proceeds (positive). Must negate Buy for cash impact.
 - **Format B amounts use cash convention**: Buy = negative, Sell = positive.
+
